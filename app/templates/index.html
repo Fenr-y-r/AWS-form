@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>S3 Form Drop</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 3rem auto; padding: 0 1rem; }
+    input, textarea, button { width: 100%; margin: 0.5rem 0 1rem; padding: 0.6rem; box-sizing: border-box; }
+    button { background: #111; color: #fff; border: none; cursor: pointer; }
+    .status { padding: 0.75rem; background: #e8f5e9; border-left: 4px solid #2e7d32; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h2>Submit Data to S3</h2>
+  {% if key %}
+    <div class="status">Saved to S3 as <code>{{ key }}</code></div>
+  {% endif %}
+  <form method="post" action="/submit">
+    <label for="name">Name</label>
+    <input id="name" type="text" name="name" required />
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="4" required></textarea>
+    <button type="submit">Upload to S3</button>
+  </form>
+</body>
+</html>
