@@ -48,9 +48,22 @@ jobs:
                     --cluster "$ECS_CLUSTER" \
                     --service "$ECS_SERVICE" \
                     --force-new-deployment
-            - name: wait for ECS stability
+            - name: Wait for ECS service stability
               run: |
-                aws ecs wait services-stable \
-                    --region "$AWS_REGION" \
-                    --cluster "$ECS_CLUSTER" \
-                    --service "$ECS_SERVICE" 
+                for attempt in 1 2 3; do
+                echo "Stability check attempt $attempt/3..."
+                if aws ecs wait services-stable \
+                --region "$AWS_REGION" \
+                --cluster "$ECS_CLUSTER" \
+                --services "$ECS_SERVICE"; then
+                echo "ECS service is stable."
+                exit 0
+                fi
+                done
+                echo "ECS service did not stabilize within 30 minutes. Recent events:"
+                aws ecs describe-services \
+                --region "$AWS_REGION" \
+                --cluster "$ECS_CLUSTER" \
+                --services "$ECS_SERVICE" \
+                --query "services[0].events[0:10].message"
+                exit 1
