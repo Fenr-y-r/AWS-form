@@ -8,3 +8,7 @@ output "s3_bucket_name" {
 output "app_endpoints" {
   value = aws_ecs_express_gateway_service.app.ingress_paths
 }
+
+output "github_actions_role_arn" {
+    value = aws_iam_role.github_actions.arn
+}
